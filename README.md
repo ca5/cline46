@@ -1,0 +1,88 @@
+# CLine46 Custom Firmware & Config (Default: Mac US / BT 4: Windows JIS)
+
+1台の **CLine46** を **Mac（英字配列・デフォルト）** と **Windows（JIS配列・BT 4）** の両方で快適に使うための ZMK カスタムファームウェア設定リポジトリです。
+
+ベース構成は [jpttm/zmk_config_CLine46 (`feat/scroll-inertia`)](https://github.com/jpttm/zmk_config_CLine46/tree/feat/scroll-inertia)（ころころKit 2026-08-24 標準版）と同等で、以下の機能をすべて維持しています。
+
+* **DYA Studio** 対応（ブラウザからのキーマップ・マクロ・トラックボール調整）
+* **ころころKit** トラックボールジェスチャー（レイヤー 7〜10、最大6グループ）
+* **慣性スクロール**（`zmk-input-processor-scroll-inertia`）
+* **JIS/US 配列切り替え**（`kot149/zmk-layout-shift`）
+
+---
+
+## レイヤー構成
+
+**デフォルト（Layer 0〜2）を Mac (US)**、**BT 4 接続時（Layer 4〜5）を Windows (JIS)** としています。起動直後は Mac (US) モード・Layout Shift OFF のため、Mac では再起動後も押し直し不要でそのまま使えます。
+
+| Layer | 名前 | 用途 |
+|---:|---|---|
+| 0 | `default_layer` | Mac (US) ベース（起動時のデフォルト） |
+| 1 | `layer_1` | 数字・記号（Mac時は Layout Shift OFF でUS出力、Win時は ON でJIS補正） |
+| 2 | `MOUSE` | **Mac 用**ファンクション・`Cmd` ショートカット・マウス・カーソル |
+| 3 | `SCROLL` | スクロール・**BLE＋OS連動切替**・手動OS切替・`studio_unlock` |
+| 4 | `WIN` | **Windows (JIS) 用**ベース（`無変換` 長押し先を Layer 5 に変更。他は `&trans` で透過） |
+| 5 | `WIN_MOUSE` | **Windows 用**ファンクション・`Ctrl` ショートカット・マウス・カーソル（公式デフォルトと同一） |
+| 6 | `layer_6` | 空き |
+| 7〜10 | `GESTURE1`〜`4` | ころころKit ジェスチャー用（`CLine46_R.overlay` で Layer 0,1,2,4,5 は保護済み） |
+
+---
+
+## BLE 切替と Mac/Win 連動（Layer 3: `SCROLL`）
+
+Layer 3（`.` の右隣キー長押し）で BLE プロファイルを切り替えると、**OS レイヤーと JIS/US 配列変換（Layout Shift）も同時に切り替わります**。
+
+| キー位置（Layer 0基準） | マクロ | 動作 |
+|---|---|---|
+| `LGUI`（Zの下） | `&bt_mac0` | **BT 0** + JIS変換 OFF (`&tog_ls_off`) + Macベース (`&to 0`) |
+| `X` | `&bt_mac1` | **BT 1** + JIS変換 OFF (`&tog_ls_off`) + Macベース (`&to 0`) |
+| `C` | `&bt_mac2` | **BT 2** + JIS変換 OFF (`&tog_ls_off`) + Macベース (`&to 0`) |
+| `V` | `&bt_mac3` | **BT 3** + JIS変換 OFF (`&tog_ls_off`) + Macベース (`&to 0`) |
+| `S` | `&bt_win4` | **BT 4** + JIS変換 ON (`&tog_ls_on`) + Winベース (`&to 4`) |
+| `Y` | `&mode_mac` | BLE切替なしで Mac(US) モードへ切替（USB接続時等） |
+| `U` | `&mode_win` | BLE切替なしで Win(JIS) モードへ切替（USB接続時や再起動直後用） |
+| `I` | `&tog_ls` | JIS/US 配列変換のみ手動トグル |
+
+> **電源入れ直し直後の挙動**  
+> 電源スイッチを入れ直すと ZMK は初期状態（Layer 0 = Mac US / Layout Shift OFF）で起動します。Mac 接続時はそのまま使え、Windows (BT 4) 接続のまま再起動した場合のみ `&bt_win4` または `&mode_win` を1回押してください。
+
+---
+
+## ショートカット差分（Layer 2: Mac / Layer 5: Win）
+
+| 位置（Layer 0基準） | Layer 2（Mac・デフォルト） | Layer 5（Win・BT 4） | 機能 |
+|---|---|---|---|
+| `Y` | `Cmd+Shift+Z` | `Ctrl+Y` | やり直し (Redo) |
+| `U` | `Cmd+C` | `Ctrl+C` | コピー |
+| `I` | `Cmd+V` | `Ctrl+V` | ペースト |
+| `O` | `Cmd+X` | `Ctrl+X` | カット |
+| `P` | `Cmd+P` | `Ctrl+P` | 印刷 / コマンドパレット |
+| `H` | `Cmd+Z` | `Ctrl+Z` | 元に戻す (Undo) |
+| `-`（Lの右） | `Cmd+F` | `Ctrl+F` | 検索 |
+| `N` | `Cmd+A` | `Ctrl+A` | 全選択 |
+| 右下（`DEL`左） | `Cmd+←` | `Home` | 行頭移動 |
+| 右下（`DEL`） | `Cmd+→` | `End` | 行末移動 |
+
+---
+
+## Mac 側 Karabiner-Elements 設定
+
+Mac では既存の Karabiner-Elements 設定をそのまま利用します（`~/.config/karabiner/karabiner.json`）。
+
+* **対象デバイス**: CLine46（`vendor_id: 7504`, `product_id: 24926`）を `ignore: false`
+* **仮想キーボード配列**: `ansi`（英字配列）
+* **Simple Modifications**:
+  * `japanese_pc_nfer`（無変換） → `japanese_eisuu`（英数）
+  * `japanese_pc_xfer`（変換） → `japanese_kana`（かな）
+
+---
+
+## ビルドと書き込み手順
+
+1. このリポジトリを GitHub に push します。
+2. GitHub の **Actions** タブでビルドワークフロー（`.github/workflows/build.yml`）の完了を待ち、Artifacts から `firmware.zip` をダウンロードします。
+3. 解凍した `.uf2` を左右のコントローラ（Seeed XIAO nRF52840）へ書き込みます。
+   * 片側を USB 接続 → Reset スイッチをダブルクリック → `XIAO-SENSE` ドライブへ対応するファイルをコピー
+   * 右側: `CLine46_R.uf2` / 左側: `CLine46_L.uf2`
+
+> **注意**: 以前に DYA Studio 上でキーマップを保存していた場合、ZMK 内部フラッシュ（NVS）の保存内容がファームウェア側より優先されます。新しいキーマップが反映されない場合は、DYA Studio 上でリセットするか `settings_reset.uf2` を一度書き込んでから再度ファームウェアを書き込んでください（`settings_reset` を行うと BLE ペアリングも初期化されます）。

@@ -1,0 +1,242 @@
+#include <input/processors.dtsi>
+#include <dt-bindings/zmk/input_transform.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+#include <behaviors.dtsi>
+#include <behaviors/runtime_macro.dtsi>
+// behaviors.dtsi より後ろに置くこと。&kp を配列シフト対応版へ差し替える。
+// シフト状態が OFF の間は従来の &kp と同一の出力になる。
+#include <layout_shift_kp_override.dtsi>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/pointing.h>
+
+&mt {
+    flavor = "balanced";
+    quick-tap-ms = <0>;
+};
+
+/ {
+    combos {
+        compatible = "zmk,combos";
+
+        tab {
+            bindings = <&kp TAB>;
+            key-positions = <11 12>;
+        };
+
+        shift_tab {
+            bindings = <&kp LS(TAB)>;
+            key-positions = <12 13>;
+        };
+    };
+
+    macros {
+        to_layer_0: to_layer_0 {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            bindings = <&to 0 &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
+            label = "TO_LAYER_0";
+        };
+
+        // BLE 0〜3: Mac (US / デフォルト) 用 — BT_SEL N + JIS配列変換 OFF + Macベース(Layer 0)
+        bt_mac0: bt_mac0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 0>, <&tog_ls_off>, <&to 0>;
+            label = "BT_MAC0";
+            display-name = "BT 0 (Mac US)";
+        };
+
+        bt_mac1: bt_mac1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 1>, <&tog_ls_off>, <&to 0>;
+            label = "BT_MAC1";
+            display-name = "BT 1 (Mac US)";
+        };
+
+        bt_mac2: bt_mac2 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 2>, <&tog_ls_off>, <&to 0>;
+            label = "BT_MAC2";
+            display-name = "BT 2 (Mac US)";
+        };
+
+        bt_mac3: bt_mac3 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 3>, <&tog_ls_off>, <&to 0>;
+            label = "BT_MAC3";
+            display-name = "BT 3 (Mac US)";
+        };
+
+        // BLE 4: Windows (JIS) 用 — BT_SEL 4 + JIS配列変換 ON + Winベース(Layer 4)
+        bt_win4: bt_win4 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 4>, <&tog_ls_on>, <&to 4>;
+            label = "BT_WIN4";
+            display-name = "BT 4 (Win JIS)";
+        };
+
+        // 手動モード切替（USB接続時や再起動直後の切替用）
+        mode_mac: mode_mac {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&tog_ls_off>, <&to 0>;
+            label = "MODE_MAC";
+            display-name = "Mode Mac (US)";
+        };
+
+        mode_win: mode_win {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&tog_ls_on>, <&to 4>;
+            label = "MODE_WIN";
+            display-name = "Mode Win (JIS)";
+        };
+    };
+
+    behaviors {
+        lt_to_layer_0: lt_to_layer_0 {
+            compatible = "zmk,behavior-hold-tap";
+            label = "LAYER_TAP_TO_0";
+            bindings = <&mo>, <&to_layer_0>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            bindings = <
+&kp TAB      &kp Q     &kp W      &kp E     &kp R                &kp T                                            &kp Y     &kp U   &kp I       &kp O          &kp P       &kp LEFT_BRACKET
+&kp LCTRL    &kp A     &kp S      &kp D     &kp F                &kp G                                            &kp H     &kp J   &kp K       &kp L          &kp MINUS   &kp RIGHT_BRACKET
+&kp LSHIFT   &kp Z     &kp X      &kp C     &kp V                &kp B                                            &kp N     &kp M   &kp COMMA   &kp DOT        &mo 3       &kp RSHIFT
+             &kp ESC   &kp LGUI   &kp LALT  &lt 2 INT_MUHENKAN   &lt 1 SPACE   &mt LSFT INT_HENKAN      &kp RET   &kp BSPC                      &kp NUMBER_9   &kp DEL  
+            >;
+        };
+
+        
+        layer_1 {
+            bindings = <
+&kp CARET   &kp EQUAL      &kp NUMBER_7   &kp NUMBER_8   &kp NUMBER_9   &kp AT_SIGN                            &kp LEFT_PARENTHESIS    &kp DOUBLE_QUOTES   &kp RIGHT_PARENTHESIS   &kp SEMI    &kp EXCLAMATION   &kp QMARK
+&kp MINUS   &kp PLUS       &kp NUMBER_4   &kp NUMBER_5   &kp NUMBER_6   &kp HASH                               &kp LEFT_BRACKET        &kp SINGLE_QUOTE    &kp RIGHT_BRACKET       &kp COLON   &kp AMPERSAND     &kp PIPE
+&kp SLASH   &kp ASTERISK   &kp NUMBER_1   &kp NUMBER_2   &kp NUMBER_3   &kp UNDERSCORE                         &kp SLASH               &kp BACKSLASH       &kp COMMA               &kp DOT     &kp DOLLAR        &kp PERCENT
+            &kp ESC        &kp NUMBER_0   &kp DOT        &trans         &trans           &trans      &kp RET   &kp BSPC                                                            &kp DEL     &trans 
+            >;
+        };
+
+
+        // デフォルト（Mac US）用 MOUSE / ショートカットレイヤー
+        MOUSE {
+            bindings = <
+&trans   &trans   &kp F7   &kp F8   &kp F9   &kp F10                         &kp LG(LS(Z))   &kp LG(C)        &kp LG(V)        &kp LG(X)         &kp LG(P)   &trans
+&trans   &trans   &kp F4   &kp F5   &kp F6   &kp F11                         &kp LG(Z)       &mkp MB1         &kp UP_ARROW     &mkp MB2          &kp LG(F)   &trans
+&trans   &trans   &kp F1   &kp F2   &kp F3   &kp F12                         &kp LG(A)       &kp LEFT_ARROW   &kp DOWN_ARROW   &kp RIGHT_ARROW   &trans      &trans
+         &trans   &trans   &trans   &trans   &trans    &trans      &kp RET   &kp BSPC                                          &kp LG(LEFT)      &kp LG(RIGHT)
+            >;
+        };
+
+
+        SCROLL {
+            bindings = <
+&bt BT_CLR       &trans   &trans     &trans     &trans     &trans                                &mode_mac   &mode_win   &tog_ls   &trans   &trans   &trans
+&bt BT_CLR_ALL   &trans   &bt_win4   &trans     &trans     &trans                                &trans      &trans      &trans    &trans   &trans   &trans
+&trans           &trans   &bt_mac1   &bt_mac2   &bt_mac3   &trans                                &trans      &trans      &trans    &trans   &trans   &trans
+                 &trans   &bt_mac0   &trans     &trans     &trans   &trans      &studio_unlock   &trans                            &trans   &trans
+            >;
+        };
+
+
+        // Windows (JIS) 用ベースレイヤー。Layer 0 との差分（Layer 2 -> Layer 5 への切替）のみ定義し、
+        // 他は &trans で Layer 0 / Layer 1 / Layer 3 をそのまま透過させる。
+        layer_4 {
+            display-name = "WIN";
+            bindings = <
+&trans   &trans   &trans   &trans   &trans               &trans                        &trans   &trans   &trans   &trans   &trans   &trans
+&trans   &trans   &trans   &trans   &trans               &trans                        &trans   &trans   &trans   &trans   &trans   &trans
+&trans   &trans   &trans   &trans   &trans               &trans                        &trans   &trans   &trans   &trans   &trans   &trans
+         &trans   &trans   &trans   &lt 5 INT_MUHENKAN   &trans   &trans      &trans   &trans                     &trans   &trans
+            >;
+        };
+
+
+        // Windows 用 MOUSE / ショートカットレイヤー（公式デフォルト Layer 2 と同一）。
+        layer_5 {
+            display-name = "WIN_MOUSE";
+            bindings = <
+&trans   &trans   &kp F7   &kp F8   &kp F9   &kp F10                         &kp LC(Y)   &kp LC(C)        &kp LC(V)        &kp LC(X)         &kp LC(P)   &trans
+&trans   &trans   &kp F4   &kp F5   &kp F6   &kp F11                         &kp LC(Z)   &mkp MB1         &kp UP_ARROW     &mkp MB2          &kp LC(F)   &trans
+&trans   &trans   &kp F1   &kp F2   &kp F3   &kp F12                         &kp LC(A)   &kp LEFT_ARROW   &kp DOWN_ARROW   &kp RIGHT_ARROW   &trans      &trans
+         &trans   &trans   &trans   &trans   &trans    &trans      &kp RET   &kp BSPC                                      &kp HOME          &kp END
+            >;
+        };
+
+
+        layer_6 {
+            bindings = <
+&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
+         &trans   &trans   &trans   &trans   &trans   &trans      &trans   &trans                     &trans   &trans
+            >;
+        };
+
+
+        // レイヤー7〜10 はマウスジェスチャー専用の新規レイヤー。
+        // このレイヤーにいる間トラックボールはジェスチャー認識に占有され、
+        // カーソルは動きません(CLine46_R.overlay の suppress-movement)。
+        // 通常のキー入力は &trans のまま下位レイヤーに透過する。
+        //
+        // display-name は DYA Studio や設定ツールの一覧に出る名前。
+        // これらのレイヤーを増やしたのはこのファームウェアなので、名前も
+        // ここで付けておく。DYA Studio で変更するとそちらが保存され優先される。
+        layer_7 {
+            display-name = "GESTURE1";
+            bindings = <
+&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
+         &trans   &trans   &trans   &trans   &trans   &trans      &trans   &trans                     &trans   &trans
+            >;
+        };
+
+
+        layer_8 {
+            display-name = "GESTURE2";
+            bindings = <
+&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
+         &trans   &trans   &trans   &trans   &trans   &trans      &trans   &trans                     &trans   &trans
+            >;
+        };
+
+
+        layer_9 {
+            display-name = "GESTURE3";
+            bindings = <
+&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
+         &trans   &trans   &trans   &trans   &trans   &trans      &trans   &trans                     &trans   &trans
+            >;
+        };
+
+
+        layer_10 {
+            display-name = "GESTURE4";
+            bindings = <
+&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
+&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
+         &trans   &trans   &trans   &trans   &trans   &trans      &trans   &trans                     &trans   &trans
+            >;
+        };
+    };
+};
