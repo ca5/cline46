@@ -17,11 +17,11 @@
 
 | Layer | 名前 | 用途 |
 |---:|---|---|
-| 0 | `default_layer` | Mac (US) ベース（起動時のデフォルト） |
+| 0 | `default_layer` | Mac (US) ベース（起動時のデフォルト。スペース左右は `LANG2` 英数 / `LANG1` かな） |
 | 1 | `layer_1` | 数字・記号（Mac時は Layout Shift OFF でUS出力、Win時は ON でJIS補正） |
 | 2 | `MOUSE` | **Mac 用**ファンクション・`Cmd` ショートカット・マウス・カーソル |
 | 3 | `SCROLL` | スクロール・**BLE＋OS連動切替**・手動OS切替・`studio_unlock` |
-| 4 | `WIN` | **Windows (JIS) 用**ベース（`無変換` 長押し先を Layer 5 に変更。他は `&trans` で透過） |
+| 4 | `WIN` | **Windows (JIS) 用**ベース（`無変換`/`変換` と Layer 5 への切替のみ上書き。他は `&trans` で透過） |
 | 5 | `WIN_MOUSE` | **Windows 用**ファンクション・`Ctrl` ショートカット・マウス・カーソル（公式デフォルトと同一） |
 | 6 | `layer_6` | 空き |
 | 7〜10 | `GESTURE1`〜`4` | ころころKit ジェスチャー用（`CLine46_R.overlay` で Layer 0,1,2,4,5 は保護済み） |
@@ -65,15 +65,11 @@ Layer 3（`.` の右隣キー長押し）で BLE プロファイルを切り替�
 
 ---
 
-## Mac 側 Karabiner-Elements 設定
+## Mac 側 Karabiner-Elements 設定について
 
-Mac では既存の Karabiner-Elements 設定をそのまま利用します（`~/.config/karabiner/karabiner.json`）。
+Mac モード（Layer 0）ではキーボードから直接 **`LANG2`（英数）** / **`LANG1`（かな）** を送出するため、**Karabiner-Elements なしでも** Mac / iPad で英数・かな切替が動作します。
 
-* **対象デバイス**: CLine46（`vendor_id: 7504`, `product_id: 24926`）を `ignore: false`
-* **仮想キーボード配列**: `ansi`（英字配列）
-* **Simple Modifications**:
-  * `japanese_pc_nfer`（無変換） → `japanese_eisuu`（英数）
-  * `japanese_pc_xfer`（変換） → `japanese_kana`（かな）
+既存の Karabiner-Elements 設定（`japanese_pc_nfer` → `japanese_eisuu`、`japanese_pc_xfer` → `japanese_kana`）を入れたままでも競合は起きません。
 
 ---
 
