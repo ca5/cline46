@@ -18,7 +18,7 @@
 | Layer | 名前 | 用途 |
 |---:|---|---|
 | 0 | `default_layer` | Mac (US) ベース（起動時のデフォルト。スペース左右は `LANG2` 英数 / `LANG1` かな） |
-| 1 | `layer_1` | 数字・記号（Mac時は Layout Shift OFF でUS出力、Win時は ON でJIS補正） |
+| 1 | `layer_1` | 数字・記号（`,`位置＝`` ` `` / `.`位置＝`~` を追加。Mac時はUS出力、Win時はLayout Shift ONでJIS補正） |
 | 2 | `MOUSE` | **Mac 用**ファンクション・`Cmd` ショートカット・マウス・カーソル |
 | 3 | `SCROLL` | スクロール・**BLE＋OS連動切替**・手動OS切替・`studio_unlock` |
 | 4 | `WIN` | **Windows (JIS) 用**ベース（`無変換`/`変換` と Layer 5 への切替のみ上書き。他は `&trans` で透過） |
