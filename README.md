@@ -60,6 +60,8 @@ Layer 3（`.` の右隣キー長押し）で BLE プロファイルを切り替�
 | `H` | `Cmd+Z` | `Ctrl+Z` | 元に戻す (Undo) |
 | `-`（Lの右） | `Cmd+F` | `Ctrl+F` | 検索 |
 | `N` | `Cmd+A` | `Ctrl+A` | 全選択 |
+| `.` の右（`SCROLL`位置） | `Cmd+[` | `Alt+←` | ブラウザ戻る |
+| 右端（`RSHIFT`位置） | `Cmd+]` | `Alt+→` | ブラウザ進む |
 | 右下（`DEL`左） | `Cmd+←` | `Home` | 行頭移動 |
 | 右下（`DEL`） | `Cmd+→` | `End` | 行末移動 |
 
