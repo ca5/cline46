@@ -84,3 +84,19 @@ Mac モード（Layer 0）ではキーボードから直接 **`LANG2`（英数�
    * 右側: `CLine46_R.uf2` / 左側: `CLine46_L.uf2`
 
 > **注意**: 以前に DYA Studio 上でキーマップを保存していた場合、ZMK 内部フラッシュ（NVS）の保存内容がファームウェア側より優先されます。新しいキーマップが反映されない場合は、DYA Studio 上でリセットするか `settings_reset.uf2` を一度書き込んでから再度ファームウェアを書き込んでください（`settings_reset` を行うと BLE ペアリングも初期化されます）。
+
+---
+
+## タイピング特訓ウェブアプリ (`trainer/`)
+
+このリポジトリの CLine46 キーマップに完全連動した、プログラマー・Linux Shell・Vim 向けのタイピング練習アプリを [trainer/index.html](trainer/index.html) に同梱しています。
+
+* **起動方法（ビルド・サーバ不要）**:
+  ```bash
+  open trainer/index.html
+  ```
+* **主な機能**:
+  * **CLine46 実機レイアウトガイド**：次に打つ文字に応じて Layer 0 / Layer 1（`Hold Space`）や `Shift` の同時押し位置をリアルタイム点灯
+  * **6つの練習カテゴリ**：記号特訓 (L1) / Linux Shell / Vim モーション & Ex / プログラミング (TS, Python, Rust, Go, SQL, Regex) / 技術英文 & Commit / 苦手キー集中特訓
+  * **ブラインドモード & ヒートマップ**：ミス時のみヒント表示、累積ミス率のキーボードヒートマップ、任意テキスト持ち込み対応
+

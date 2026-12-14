@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLine46 Typing Trainer — Symbols / Shell / Vim / Code</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">CLine46</span>
+        <h1>Typing Trainer</h1>
+        <span class="brand-sub">Symbols · Linux Shell · Vim · Code</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-custom" class="btn btn-ghost" title="任意のテキストを持ち込んで練習">カスタム問題</button>
+        <button id="btn-stats-reset" class="btn btn-ghost" title="記録された苦手データをリセット">統計リセット</button>
+      </div>
+    </header>
+
+    <!-- Category Tabs -->
+    <nav id="category-tabs" class="category-tabs" aria-label="練習カテゴリ"></nav>
+
+    <!-- Controls Row -->
+    <section class="controls-bar">
+      <div class="control-group">
+        <label for="submode-select">ドリル</label>
+        <select id="submode-select"></select>
+      </div>
+      <div class="control-group">
+        <label for="count-select">問題数</label>
+        <select id="count-select">
+          <option value="5">5問</option>
+          <option value="8" selected>8問</option>
+          <option value="12">12問</option>
+          <option value="20">20問</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="guide-mode">キーガイド</label>
+        <select id="guide-mode">
+          <option value="auto" selected>自動ガイド（次キー＋レイヤー点灯）</option>
+          <option value="onmiss">ブラインド（ミス時のみヒント）</option>
+          <option value="off">ガイド OFF</option>
+          <option value="heatmap">苦手ヒートマップ表示</option>
+        </select>
+      </div>
+      <div class="control-spacer"></div>
+      <div class="control-actions">
+        <button id="btn-skip" class="btn btn-secondary" title="現在の問題をスキップ">スキップ</button>
+        <button id="btn-restart" class="btn btn-primary" title="Escキーでもリスタート">リスタート (Esc)</button>
+      </div>
+    </section>
+
+    <!-- Live Metrics -->
+    <section class="metrics-bar">
+      <div class="metric">
+        <span class="metric-label">WPM</span>
+        <span id="metric-wpm" class="metric-value">0</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">正確率</span>
+        <span id="metric-acc" class="metric-value">100%</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">コンボ</span>
+        <span id="metric-combo" class="metric-value">0</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">進捗</span>
+        <span id="metric-progress" class="metric-value">1 / 8</span>
+      </div>
+      <div class="metric metric-weak">
+        <span class="metric-label">現在の苦手 Top</span>
+        <div id="weak-chips" class="weak-chips">データ収集中</div>
+      </div>
+    </section>
+
+    <!-- IME Warning -->
+    <div id="ime-warning" class="ime-warning hidden" role="alert">
+      日本語入力（IME）が ON になっています。左親指の <strong>英数 (LANG2)</strong> を押して英字モードにしてください。
+    </div>
+
+    <!-- Typing Stage -->
+    <main class="stage">
+      <div class="prompt-header">
+        <span id="prompt-desc" class="prompt-desc"></span>
+        <span id="mistake-feedback" class="mistake-feedback"></span>
+      </div>
+
+      <div id="typing-box" class="typing-box" tabindex="0" aria-label="タイピングエリア">
+        <div id="prompt-text" class="prompt-text"></div>
+        <div id="next-preview" class="next-preview"></div>
+      </div>
+
+      <!-- Next Key Recipe -->
+      <div id="recipe-bar" class="recipe-bar">
+        <div class="recipe-left">
+          <span class="recipe-caption">NEXT</span>
+          <span id="recipe-char" class="recipe-char">-</span>
+          <span id="recipe-steps" class="recipe-steps"></span>
+        </div>
+        <div id="recipe-note" class="recipe-note"></div>
+      </div>
+    </main>
+
+    <!-- Result Overlay Card (hidden during typing) -->
+    <section id="result-panel" class="result-panel hidden">
+      <div class="result-header">
+        <h2>セッション完了！</h2>
+        <div class="result-actions">
+          <button id="btn-practice-weak" class="btn btn-accent">苦手キーだけ特訓する</button>
+          <button id="btn-retry-same" class="btn btn-secondary">同じセットをもう一度</button>
+          <button id="btn-next-set" class="btn btn-primary">次のセットへ (Enter)</button>
+        </div>
+      </div>
+      <div class="result-stats">
+        <div class="rstat">
+          <span class="rstat-label">WPM</span>
+          <span id="res-wpm" class="rstat-val">0</span>
+        </div>
+        <div class="rstat">
+          <span class="rstat-label">CPM (文字/分)</span>
+          <span id="res-cpm" class="rstat-val">0</span>
+        </div>
+        <div class="rstat">
+          <span class="rstat-label">正確率</span>
+          <span id="res-acc" class="rstat-val">100%</span>
+        </div>
+        <div class="rstat">
+          <span class="rstat-label">最大コンボ</span>
+          <span id="res-combo" class="rstat-val">0</span>
+        </div>
+        <div class="rstat">
+          <span class="rstat-label">ミス数</span>
+          <span id="res-miss" class="rstat-val">0</span>
+        </div>
+        <div class="rstat">
+          <span class="rstat-label">所要時間</span>
+          <span id="res-time" class="rstat-val">0.0s</span>
+        </div>
+      </div>
+      <div class="result-breakdown">
+        <div class="breakdown-col">
+          <h3>ミスが多かった文字</h3>
+          <div id="res-missed-list" class="breakdown-list"></div>
+        </div>
+        <div class="breakdown-col">
+          <h3>反応が遅かった文字 (平均 ms)</h3>
+          <div id="res-slow-list" class="breakdown-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual CLine46 Keyboard -->
+    <section class="keyboard-section">
+      <div class="keyboard-header">
+        <div class="kb-title">
+          <span id="kb-layer-name">L0: Default (Mac US)</span>
+          <span class="kb-legend">
+            <span class="dot dot-target"></span>打つキー
+            <span class="dot dot-mod"></span>同時押し (Space L1 / Shift)
+          </span>
+        </div>
+        <div class="kb-layer-switcher" role="group" aria-label="レイヤー表示切替">
+          <button class="kb-tab active" data-layer="auto">Auto</button>
+          <button class="kb-tab" data-layer="0">L0 Default</button>
+          <button class="kb-tab" data-layer="1">L1 Num/Sym</button>
+          <button class="kb-tab" data-layer="2">L2 Mac Mouse</button>
+        </div>
+      </div>
+      <div class="keyboard-frame">
+        <div id="keyboard-grid" class="keyboard-grid"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>フォーカス不要・画面を開いたままそのままタイプ開始できます · <code>Esc</code> リスタート · 苦手データはブラウザに自動保存</span>
+    </footer>
+  </div>
+
+  <!-- Custom Drill Modal -->
+  <div id="custom-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h2 id="modal-title">カスタム問題で練習</h2>
+      <p class="modal-desc">1行につき1問として登録されます。普段よく打つコマンドやコードを貼り付けてください。</p>
+      <textarea id="custom-textarea" rows="7" placeholder="例:&#10;git log --oneline --graph -n 10&#10;:%s/foo/bar/gc&#10;const fn = (x: number) => `val=${x}`;"></textarea>
+      <div class="modal-actions">
+        <button id="btn-custom-cancel" class="btn btn-ghost">キャンセル</button>
+        <button id="btn-custom-start" class="btn btn-primary">この問題で開始</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./keymap.js"></script>
+  <script src="./drills.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
