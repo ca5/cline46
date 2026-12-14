@@ -117,7 +117,7 @@
 &kp TAB      &kp Q     &kp W      &kp E     &kp R          &kp T                                       &kp Y     &kp U   &kp I       &kp O          &kp P       &kp LEFT_BRACKET
 &kp LCTRL    &kp A     &kp S      &kp D     &kp F          &kp G                                       &kp H     &kp J   &kp K       &kp L          &kp MINUS   &kp RIGHT_BRACKET
 &kp LSHIFT   &kp Z     &kp X      &kp C     &kp V          &kp B                                       &kp N     &kp M   &kp COMMA   &kp DOT        &mo 3       &kp RSHIFT
-             &kp ESC   &kp LGUI   &kp LALT  &lt 2 LANG2    &lt 1 SPACE   &mt LSFT LANG1      &kp RET   &kp BSPC                      &kp NUMBER_9   &kp DEL
+             &kp ESC   &kp LGUI   &kp LALT  &lt 2 LANG2    &lt 1 SPACE   &mt LSFT LANG1      &lt 6 RET   &kp BSPC                      &kp NUMBER_9   &kp DEL
             >;
         };
 
@@ -135,8 +135,8 @@
         // デフォルト（Mac US）用 MOUSE / ショートカットレイヤー
         MOUSE {
             bindings = <
-&trans   &trans   &kp F7   &kp F8   &kp F9   &kp F10                         &kp LG(LS(Z))   &kp LG(C)        &kp LG(V)        &kp LG(X)         &kp LG(P)   &trans
-&trans   &trans   &kp F4   &kp F5   &kp F6   &kp F11                         &kp LG(Z)       &mkp MB1         &kp UP_ARROW     &mkp MB2          &kp LG(F)   &trans
+&trans   &trans   &kp F7   &kp F8   &kp F9   &kp F10                         &kp LG(LS(Z))   &kp LG(C)        &kp LG(V)        &kp LG(X)         &kp LG(P)              &kp LG(T)
+&trans   &trans   &kp F4   &kp F5   &kp F6   &kp F11                         &kp LG(Z)       &mkp MB1         &kp UP_ARROW     &mkp MB2          &kp LG(F)              &kp LG(R)
 &trans   &trans   &kp F1   &kp F2   &kp F3   &kp F12                         &kp LG(A)       &kp LEFT_ARROW   &kp DOWN_ARROW   &kp RIGHT_ARROW   &kp LG(LEFT_BRACKET)   &kp LG(RIGHT_BRACKET)
          &trans   &trans   &trans   &trans   &trans    &trans      &kp RET   &kp BSPC                                          &kp LG(LEFT)      &kp LG(RIGHT)
             >;
@@ -166,24 +166,27 @@
         };
 
 
-        // Windows 用 MOUSE / ショートカットレイヤー（公式デフォルト Layer 2 と同一）。
+        // Windows 用 MOUSE / ショートカットレイヤー（公式デフォルト Layer 2 + ブラウザ操作）。
         layer_5 {
             display-name = "WIN_MOUSE";
             bindings = <
-&trans   &trans   &kp F7   &kp F8   &kp F9   &kp F10                         &kp LC(Y)   &kp LC(C)        &kp LC(V)        &kp LC(X)         &kp LC(P)   &trans
-&trans   &trans   &kp F4   &kp F5   &kp F6   &kp F11                         &kp LC(Z)   &mkp MB1         &kp UP_ARROW     &mkp MB2          &kp LC(F)   &trans
+&trans   &trans   &kp F7   &kp F8   &kp F9   &kp F10                         &kp LC(Y)   &kp LC(C)        &kp LC(V)        &kp LC(X)         &kp LC(P)      &kp LC(T)
+&trans   &trans   &kp F4   &kp F5   &kp F6   &kp F11                         &kp LC(Z)   &mkp MB1         &kp UP_ARROW     &mkp MB2          &kp LC(F)      &kp LC(R)
 &trans   &trans   &kp F1   &kp F2   &kp F3   &kp F12                         &kp LC(A)   &kp LEFT_ARROW   &kp DOWN_ARROW   &kp RIGHT_ARROW   &kp LA(LEFT)   &kp LA(RIGHT)
          &trans   &trans   &trans   &trans   &trans    &trans      &kp RET   &kp BSPC                                      &kp HOME          &kp END
             >;
         };
 
 
+        // Mac 用 Magnet ウィンドウ配置レイヤー（右親指 Enter 長押し）。
+        // 左手 QWE/ASD/ZXC の 3x3 が画面 9 エリアに対応、右手は 3分割・2/3分割。
         layer_6 {
+            display-name = "MAGNET";
             bindings = <
-&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
-&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
-&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
-         &trans   &trans   &trans   &trans   &trans   &trans      &trans   &trans                     &trans   &trans
+&trans   &kp LC(LA(U))      &kp LC(LA(UP))     &kp LC(LA(I))       &kp LC(LA(LG(LEFT)))   &kp LC(LA(LG(RIGHT)))                         &trans   &kp LC(LA(E))          &kp LC(LA(C))      &kp LC(LA(T))          &trans   &trans
+&trans   &kp LC(LA(LEFT))   &kp LC(LA(RET))    &kp LC(LA(RIGHT))   &kp LC(LA(C))          &kp LC(LA(BSPC))                              &trans   &kp LC(LA(D))          &kp LC(LA(F))      &kp LC(LA(G))          &trans   &trans
+&trans   &kp LC(LA(J))      &kp LC(LA(DOWN))   &kp LC(LA(K))       &trans                 &trans                                        &trans   &kp LC(LA(LG(LEFT)))   &kp LC(LA(BSPC))   &kp LC(LA(LG(RIGHT)))  &trans   &trans
+         &trans             &trans             &trans              &trans                 &kp LC(LA(RET))        &trans      &trans     &kp LC(LA(BSPC))                                     &trans                 &trans
             >;
         };
 

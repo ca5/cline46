@@ -89,7 +89,7 @@ const LAYERS = {
       { top: "英数", sub: "Hold L2", isLayer: true },
       { top: "Space", sub: "Hold L1", isLayer: true },
       { top: "かな", sub: "Hold Sft", isLayer: true },
-      { top: "Enter" }, { top: "BS" }, { top: "9" }, { top: "Del" },
+      { top: "Enter", sub: "Hold L6", isLayer: true }, { top: "BS" }, { top: "9" }, { top: "Del" },
     ],
   },
   1: {
@@ -115,10 +115,10 @@ const LAYERS = {
     shortName: "L2 Mac Mouse",
     keys: [
       { top: "▽", dim: true }, { top: "▽", dim: true }, { top: "F7" }, { top: "F8" }, { top: "F9" }, { top: "F10" },
-      { top: "Redo", sub: "⌘⇧Z" }, { top: "Copy", sub: "⌘C" }, { top: "Paste", sub: "⌘V" }, { top: "Cut", sub: "⌘X" }, { top: "Print", sub: "⌘P" }, { top: "▽", dim: true },
+      { top: "Redo", sub: "⌘⇧Z" }, { top: "Copy", sub: "⌘C" }, { top: "Paste", sub: "⌘V" }, { top: "Cut", sub: "⌘X" }, { top: "Print", sub: "⌘P" }, { top: "NewTab", sub: "⌘T" },
 
       { top: "▽", dim: true }, { top: "▽", dim: true }, { top: "F4" }, { top: "F5" }, { top: "F6" }, { top: "F11" },
-      { top: "Undo", sub: "⌘Z" }, { top: "MB1" }, { top: "↑" }, { top: "MB2" }, { top: "Find", sub: "⌘F" }, { top: "▽", dim: true },
+      { top: "Undo", sub: "⌘Z" }, { top: "MB1" }, { top: "↑" }, { top: "MB2" }, { top: "Find", sub: "⌘F" }, { top: "Reload", sub: "⌘R" },
 
       { top: "▽", dim: true }, { top: "▽", dim: true }, { top: "F1" }, { top: "F2" }, { top: "F3" }, { top: "F12" },
       { top: "All", sub: "⌘A" }, { top: "←" }, { top: "↓" }, { top: "→" }, { top: "Back", sub: "⌘[" }, { top: "Fwd", sub: "⌘]" },
@@ -126,6 +126,24 @@ const LAYERS = {
       { top: "▽", dim: true }, { top: "▽", dim: true }, { top: "▽", dim: true },
       { top: "L2", sub: "HOLD", isLayer: true }, { top: "▽", dim: true }, { top: "▽", dim: true },
       { top: "Enter" }, { top: "BS" }, { top: "Home", sub: "⌘←" }, { top: "End", sub: "⌘→" },
+    ],
+  },
+  6: {
+    name: "L6: Mac Magnet (Hold Enter)",
+    shortName: "L6 Magnet",
+    keys: [
+      { top: "▽", dim: true }, { top: "左上", sub: "1/4" }, { top: "上半分", sub: "⌃⌥↑" }, { top: "右上", sub: "1/4" }, { top: "前画面", sub: "⌃⌥⌘←" }, { top: "次画面", sub: "⌃⌥⌘→" },
+      { top: "▽", dim: true }, { top: "左2/3", sub: "⌃⌥E" }, { top: "中央", sub: "⌃⌥C" }, { top: "右2/3", sub: "⌃⌥T" }, { top: "▽", dim: true }, { top: "▽", dim: true },
+
+      { top: "▽", dim: true }, { top: "左半分", sub: "⌃⌥←" }, { top: "最大化", sub: "⌃⌥↵" }, { top: "右半分", sub: "⌃⌥→" }, { top: "中央", sub: "⌃⌥C" }, { top: "戻す", sub: "⌃⌥⌫" },
+      { top: "▽", dim: true }, { top: "左1/3", sub: "⌃⌥D" }, { top: "中1/3", sub: "⌃⌥F" }, { top: "右1/3", sub: "⌃⌥G" }, { top: "▽", dim: true }, { top: "▽", dim: true },
+
+      { top: "▽", dim: true }, { top: "左下", sub: "1/4" }, { top: "下半分", sub: "⌃⌥↓" }, { top: "右下", sub: "1/4" }, { top: "▽", dim: true }, { top: "▽", dim: true },
+      { top: "▽", dim: true }, { top: "前画面", sub: "⌃⌥⌘←" }, { top: "戻す", sub: "⌃⌥⌫" }, { top: "次画面", sub: "⌃⌥⌘→" }, { top: "▽", dim: true }, { top: "▽", dim: true },
+
+      { top: "▽", dim: true }, { top: "▽", dim: true }, { top: "▽", dim: true },
+      { top: "▽", dim: true }, { top: "最大化", sub: "⌃⌥↵" }, { top: "▽", dim: true },
+      { top: "L6", sub: "HOLD", isLayer: true }, { top: "戻す", sub: "⌃⌥⌫" }, { top: "▽", dim: true }, { top: "▽", dim: true },
     ],
   },
 };
