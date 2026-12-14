@@ -115,7 +115,7 @@ const LAYERS = {
     shortName: "L2 Mac Mouse",
     keys: [
       { top: "▽", dim: true }, { top: "▽", dim: true }, { top: "F7" }, { top: "F8" }, { top: "F9" }, { top: "F10" },
-      { top: "Redo", sub: "⌘⇧Z" }, { top: "Copy", sub: "⌘C" }, { top: "Paste", sub: "⌘V" }, { top: "Cut", sub: "⌘X" }, { top: "Print", sub: "⌘P" }, { top: "NewTab", sub: "⌘T" },
+      { top: "Redo", sub: "⌘⇧Z" }, { top: "Copy", sub: "⌘C" }, { top: "Paste", sub: "⌘V" }, { top: "Cut", sub: "⌘X" }, { top: "Close", sub: "⌘W" }, { top: "NewTab", sub: "⌘T" },
 
       { top: "▽", dim: true }, { top: "▽", dim: true }, { top: "F4" }, { top: "F5" }, { top: "F6" }, { top: "F11" },
       { top: "Undo", sub: "⌘Z" }, { top: "MB1" }, { top: "↑" }, { top: "MB2" }, { top: "Find", sub: "⌘F" }, { top: "Reload", sub: "⌘R" },

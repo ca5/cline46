@@ -56,7 +56,7 @@ Layer 3（`.` の右隣キー長押し）で BLE プロファイルを切り替�
 | `U` | `Cmd+C` | `Ctrl+C` | コピー |
 | `I` | `Cmd+V` | `Ctrl+V` | ペースト |
 | `O` | `Cmd+X` | `Ctrl+X` | カット |
-| `P` | `Cmd+P` | `Ctrl+P` | 印刷 / コマンドパレット |
+| `P` | `Cmd+W` | `Ctrl+W` | タブを閉じる |
 | `[`（Pの右） | `Cmd+T` | `Ctrl+T` | 新規タブ |
 | `H` | `Cmd+Z` | `Ctrl+Z` | 元に戻す (Undo) |
 | `-`（Lの右） | `Cmd+F` | `Ctrl+F` | 検索 |
