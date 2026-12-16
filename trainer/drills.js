@@ -3,9 +3,9 @@
 const CATEGORIES = [
   {
     id: "symbols",
-    name: "記号特訓 (L1)",
+    name: "記号特訓 (L2)",
     short: "記号",
-    desc: "CLine46 の Layer 1 記号・括弧・テンキーを集中的に体に染み込ませる",
+    desc: "CLine46 の Layer 2 記号・括弧・テンキーを集中的に体に染み込ませる",
     submodes: [
       { id: "brackets", name: "括弧 & 比較 () [] {} <>" },
       { id: "quotes_ops", name: "クォート & 演算子 \" ' ` ~ = + * / ^" },

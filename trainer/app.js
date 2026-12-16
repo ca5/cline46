@@ -305,8 +305,8 @@
     }
 
     const parts = [];
-    if (recipe.layer === 1) {
-      parts.push(`<span class="keycap-pill pill-mod">Hold Space (L1)</span>`);
+    if (recipe.layer === 2) {
+      parts.push(`<span class="keycap-pill pill-mod">Hold Space (L2)</span>`);
       parts.push(`<span>+</span>`);
       parts.push(`<span class="keycap-pill pill-target">${escapeHtml(recipe.baseLabel)} の位置</span>`);
     } else if (recipe.modifiers.length > 0) {

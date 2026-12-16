@@ -71,11 +71,11 @@
             display-name = "BT 3 (Mac US)";
         };
 
-        // BLE 4: Windows (JIS) 用 — BT_SEL 4 + JIS配列変換 ON + Winベース(Layer 4)
+        // BLE 4: Windows (JIS) 用 — BT_SEL 4 + JIS配列変換 ON + Winベース(Layer 1)
         bt_win4: bt_win4 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&bt BT_SEL 4>, <&tog_ls_on>, <&to 4>;
+            bindings = <&bt BT_SEL 4>, <&tog_ls_on>, <&to 1>;
             label = "BT_WIN4";
             display-name = "BT 4 (Win JIS)";
         };
@@ -92,7 +92,7 @@
         mode_win: mode_win {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&tog_ls_on>, <&to 4>;
+            bindings = <&tog_ls_on>, <&to 1>;
             label = "MODE_WIN";
             display-name = "Mode Win (JIS)";
         };
@@ -112,37 +112,43 @@
     keymap {
         compatible = "zmk,keymap";
 
+        // Layer 0: Mac (US) デフォルトベース（左 Opt / 右 Cmd、Enter長押し=Magnet）
         default_layer {
             bindings = <
 &kp TAB      &kp Q     &kp W      &kp E     &kp R          &kp T                                       &kp Y     &kp U   &kp I       &kp O          &kp P       &kp LEFT_BRACKET
 &kp LCTRL    &kp A     &kp S      &kp D     &kp F          &kp G                                       &kp H     &kp J   &kp K       &kp L          &kp MINUS   &kp RIGHT_BRACKET
 &kp LSHIFT   &kp Z     &kp X      &kp C     &kp V          &kp B                                       &kp N     &kp M   &kp COMMA   &kp DOT        &mo 3       &kp RSHIFT
-             &kp ESC   &kp LGUI   &kp LALT  &lt 2 LANG2    &lt 1 SPACE   &mt LSFT LANG1      &lt 6 RET   &kp BSPC                      &kp NUMBER_9   &kp DEL
+             &kp ESC   &kp LALT   &kp LGUI  &lt 4 LANG2    &lt 2 SPACE   &mt LSFT LANG1      &lt 6 RET &kp BSPC                      &kp NUMBER_9   &kp DEL
             >;
         };
 
-        
+
+        // Layer 1: Windows (JIS) ベース（左 Win / 右 Alt、無変換/変換、Enter通常キー）。
+        // Layer 2 (NUM_SYM) や Layer 3 (SCROLL) より下位に置くことで 0/. や BT 0 / studio_unlock と干渉しない。
         layer_1 {
+            display-name = "WIN";
+            bindings = <
+&trans   &trans     &trans     &trans               &trans   &trans                                     &trans    &trans   &trans   &trans   &trans   &trans
+&trans   &trans     &trans     &trans               &trans   &trans                                     &trans    &trans   &trans   &trans   &trans   &trans
+&trans   &trans     &trans     &trans               &trans   &trans                                     &trans    &trans   &trans   &trans   &trans   &trans
+         &trans     &kp LGUI   &kp LALT             &lt 5 INT_MUHENKAN   &trans   &mt LSFT INT_HENKAN   &kp RET   &trans                     &trans   &trans
+            >;
+        };
+
+
+        // Layer 2: 数字・記号（Mac時はUS出力、Win時はLayout Shift ONでJIS補正）
+        layer_2 {
+            display-name = "NUM_SYM";
             bindings = <
 &kp CARET   &kp EQUAL      &kp NUMBER_7   &kp NUMBER_8   &kp NUMBER_9   &kp AT_SIGN                            &kp LEFT_PARENTHESIS    &kp DOUBLE_QUOTES   &kp RIGHT_PARENTHESIS   &kp SEMI    &kp EXCLAMATION   &kp QMARK
 &kp MINUS   &kp PLUS       &kp NUMBER_4   &kp NUMBER_5   &kp NUMBER_6   &kp HASH                               &kp LEFT_BRACKET        &kp SINGLE_QUOTE    &kp RIGHT_BRACKET       &kp COLON   &kp AMPERSAND     &kp PIPE
 &kp SLASH   &kp ASTERISK   &kp NUMBER_1   &kp NUMBER_2   &kp NUMBER_3   &kp UNDERSCORE                         &kp SLASH               &kp BACKSLASH       &kp GRAVE               &kp TILDE   &kp DOLLAR        &kp PERCENT
-            &kp ESC        &kp NUMBER_0   &kp DOT        &trans         &trans           &trans      &kp RET   &kp BSPC                                                            &kp DEL     &trans 
+            &kp ESC        &kp NUMBER_0   &kp DOT        &trans         &trans           &trans      &kp RET   &kp BSPC                                                            &kp DEL     &trans
             >;
         };
 
 
-        // デフォルト（Mac US）用 MOUSE / ショートカットレイヤー
-        MOUSE {
-            bindings = <
-&trans   &trans   &kp F7   &kp F8   &kp F9   &kp F10                         &kp LG(LS(Z))   &kp LG(C)        &kp LG(V)        &kp LG(X)         &kp LG(W)              &kp LG(T)
-&trans   &trans   &kp F4   &kp F5   &kp F6   &kp F11                         &kp LG(Z)       &mkp MB1         &kp UP_ARROW     &mkp MB2          &kp LG(F)              &kp LG(R)
-&trans   &trans   &kp F1   &kp F2   &kp F3   &kp F12                         &kp LG(A)       &kp LEFT_ARROW   &kp DOWN_ARROW   &kp RIGHT_ARROW   &kp LG(LEFT_BRACKET)   &kp LG(RIGHT_BRACKET)
-         &trans   &trans   &trans   &trans   &trans    &trans      &kp RET   &kp BSPC                                          &kp LG(LEFT)      &kp LG(RIGHT)
-            >;
-        };
-
-
+        // Layer 3: スクロール・BLE切替・手動OS切替・studio_unlock（overlay の layers = <3> を維持）
         SCROLL {
             bindings = <
 &bt BT_CLR       &trans   &trans     &trans     &trans     &trans                                &mode_mac   &mode_win   &tog_ls   &trans   &trans   &trans
@@ -153,15 +159,14 @@
         };
 
 
-        // Windows (JIS) 用ベースレイヤー。Layer 0 との差分（Layer 2 -> Layer 5、英数/かな -> 無変換/変換）のみ定義し、
-        // 他は &trans で Layer 0 / Layer 1 / Layer 3 をそのまま透過させる。
+        // Layer 4: Mac (US) 用 MOUSE / ショートカットレイヤー
         layer_4 {
-            display-name = "WIN";
+            display-name = "MAC_MOUSE";
             bindings = <
-&trans   &trans   &trans   &trans   &trans               &trans                                    &trans   &trans   &trans   &trans   &trans   &trans
-&trans   &trans   &trans   &trans   &trans               &trans                                    &trans   &trans   &trans   &trans   &trans   &trans
-&trans   &trans   &trans   &trans   &trans               &trans                                    &trans   &trans   &trans   &trans   &trans   &trans
-         &trans   &trans   &trans   &lt 5 INT_MUHENKAN   &trans   &mt LSFT INT_HENKAN      &trans   &trans                     &trans   &trans
+&trans   &trans   &kp F7   &kp F8   &kp F9   &kp F10                         &kp LG(LS(Z))   &kp LG(C)        &kp LG(V)        &kp LG(X)         &kp LG(W)              &kp LG(T)
+&trans   &trans   &kp F4   &kp F5   &kp F6   &kp F11                         &kp LG(Z)       &mkp MB1         &kp UP_ARROW     &mkp MB2          &kp LG(F)              &kp LG(R)
+&trans   &trans   &kp F1   &kp F2   &kp F3   &kp F12                         &kp LG(A)       &kp LEFT_ARROW   &kp DOWN_ARROW   &kp RIGHT_ARROW   &kp LG(LEFT_BRACKET)   &kp LG(RIGHT_BRACKET)
+         &trans   &trans   &trans   &trans   &trans    &trans      &kp RET   &kp BSPC                                          &kp LG(LEFT)      &kp LG(RIGHT)
             >;
         };
 

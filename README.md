@@ -13,16 +13,16 @@
 
 ## レイヤー構成
 
-**デフォルト（Layer 0〜2）を Mac (US)**、**BT 4 接続時（Layer 4〜5）を Windows (JIS)** としています。起動直後は Mac (US) モード・Layout Shift OFF のため、Mac では再起動後も押し直し不要でそのまま使えます。
+**デフォルト（Layer 0）を Mac (US)**、**BT 4 接続時（Layer 1）を Windows (JIS)** としています。起動直後は Mac (US) モード・Layout Shift OFF のため、Mac では再起動後も押し直し不要でそのまま使えます。
 
 | Layer | 名前 | 用途 |
 |---:|---|---|
-| 0 | `default_layer` | Mac (US) ベース（起動時のデフォルト。スペース左右は `LANG2` 英数 / `LANG1` かな、`Enter` 長押し＝Layer 6） |
-| 1 | `layer_1` | 数字・記号（`,`位置＝`` ` `` / `.`位置＝`~` を追加。Mac時はUS出力、Win時はLayout Shift ONでJIS補正） |
-| 2 | `MOUSE` | **Mac 用**ファンクション・`Cmd` ショートカット・マウス・カーソル |
+| 0 | `default_layer` | Mac (US) ベース（起動時のデフォルト。左 `Opt` / 右 `Cmd`、スペース左右は `LANG2` 英数 / `LANG1` かな、`Enter` 長押し＝Layer 6） |
+| 1 | `WIN` | **Windows (JIS) 用**ベース（左 `Win` / 右 `Alt`、`無変換`/`変換`、`Enter` 通常キー。他は `&trans` で透過） |
+| 2 | `NUM_SYM` | 数字・記号（`,`位置＝`` ` `` / `.`位置＝`~` を追加。Mac時はUS出力、Win時はLayout Shift ONでJIS補正） |
 | 3 | `SCROLL` | スクロール・**BLE＋OS連動切替**・手動OS切替・`studio_unlock` |
-| 4 | `WIN` | **Windows (JIS) 用**ベース（`無変換`/`変換` と Layer 5 への切替のみ上書き。他は `&trans` で透過） |
-| 5 | `WIN_MOUSE` | **Windows 用**ファンクション・`Ctrl` ショートカット・マウス・カーソル |
+| 4 | `MAC_MOUSE` | **Mac 用**ファンクション・`Cmd` ショートカット・マウス・カーソル（`英数`長押し） |
+| 5 | `WIN_MOUSE` | **Windows 用**ファンクション・`Ctrl` ショートカット・マウス・カーソル（`無変換`長押し） |
 | 6 | `MAGNET` | **Mac 用 Magnet** ウィンドウ配置（右親指 `Enter` 長押し） |
 | 7〜10 | `GESTURE1`〜`4` | ころころKit ジェスチャー用（`CLine46_R.overlay` で Layer 0,1,2,4,5,6 は保護済み） |
 
@@ -34,11 +34,11 @@ Layer 3（`.` の右隣キー長押し）で BLE プロファイルを切り替�
 
 | キー位置（Layer 0基準） | マクロ | 動作 |
 |---|---|---|
-| `LGUI`（Zの下） | `&bt_mac0` | **BT 0** + JIS変換 OFF (`&tog_ls_off`) + Macベース (`&to 0`) |
+| `LALT`（Zの下） | `&bt_mac0` | **BT 0** + JIS変換 OFF (`&tog_ls_off`) + Macベース (`&to 0`) |
 | `X` | `&bt_mac1` | **BT 1** + JIS変換 OFF (`&tog_ls_off`) + Macベース (`&to 0`) |
 | `C` | `&bt_mac2` | **BT 2** + JIS変換 OFF (`&tog_ls_off`) + Macベース (`&to 0`) |
 | `V` | `&bt_mac3` | **BT 3** + JIS変換 OFF (`&tog_ls_off`) + Macベース (`&to 0`) |
-| `S` | `&bt_win4` | **BT 4** + JIS変換 ON (`&tog_ls_on`) + Winベース (`&to 4`) |
+| `S` | `&bt_win4` | **BT 4** + JIS変換 ON (`&tog_ls_on`) + Winベース (`&to 1`) |
 | `Y` | `&mode_mac` | BLE切替なしで Mac(US) モードへ切替（USB接続時等） |
 | `U` | `&mode_win` | BLE切替なしで Win(JIS) モードへ切替（USB接続時や再起動直後用） |
 | `I` | `&tog_ls` | JIS/US 配列変換のみ手動トグル |
@@ -48,9 +48,9 @@ Layer 3（`.` の右隣キー長押し）で BLE プロファイルを切り替�
 
 ---
 
-## ショートカット差分（Layer 2: Mac / Layer 5: Win）
+## ショートカット差分（Layer 4: Mac / Layer 5: Win）
 
-| 位置（Layer 0基準） | Layer 2（Mac・デフォルト） | Layer 5（Win・BT 4） | 機能 |
+| 位置（Layer 0基準） | Layer 4（Mac・デフォルト） | Layer 5（Win・BT 4） | 機能 |
 |---|---|---|---|
 | `Y` | `Cmd+Shift+Z` | `Ctrl+Y` | やり直し (Redo) |
 | `U` | `Cmd+C` | `Ctrl+C` | コピー |

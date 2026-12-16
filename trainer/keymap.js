@@ -85,16 +85,16 @@ const LAYERS = {
       { top: "Shift" }, { top: "Z" }, { top: "X" }, { top: "C" }, { top: "V" }, { top: "B" },
       { top: "N" }, { top: "M" }, { top: ",", sub: "<" }, { top: ".", sub: ">" }, { top: "L3", sub: "SCRL", isLayer: true }, { top: "Shift" },
 
-      { top: "Esc" }, { top: "Cmd", sub: "Win" }, { top: "Opt", sub: "Alt" },
-      { top: "英数", sub: "Hold L2", isLayer: true },
-      { top: "Space", sub: "Hold L1", isLayer: true },
+      { top: "Esc" }, { top: "Opt", sub: "Win:Win" }, { top: "Cmd", sub: "Win:Alt" },
+      { top: "英数", sub: "Hold L4", isLayer: true },
+      { top: "Space", sub: "Hold L2", isLayer: true },
       { top: "かな", sub: "Hold Sft", isLayer: true },
       { top: "Enter", sub: "Hold L6", isLayer: true }, { top: "BS" }, { top: "9" }, { top: "Del" },
     ],
   },
-  1: {
-    name: "L1: Num & Symbols (Hold Space)",
-    shortName: "L1 Num/Sym",
+  2: {
+    name: "L2: Num & Symbols (Hold Space)",
+    shortName: "L2 Num/Sym",
     keys: [
       { top: "^" }, { top: "=" }, { top: "7" }, { top: "8" }, { top: "9" }, { top: "@" },
       { top: "(" }, { top: '"' }, { top: ")" }, { top: ";" }, { top: "!" }, { top: "?" },
@@ -106,13 +106,13 @@ const LAYERS = {
       { top: "/" }, { top: "\\" }, { top: "`" }, { top: "~" }, { top: "$" }, { top: "%" },
 
       { top: "Esc" }, { top: "0" }, { top: "." },
-      { top: "▽", dim: true }, { top: "L1", sub: "HOLD", isLayer: true }, { top: "▽", dim: true },
+      { top: "▽", dim: true }, { top: "L2", sub: "HOLD", isLayer: true }, { top: "▽", dim: true },
       { top: "Enter" }, { top: "BS" }, { top: "Del" }, { top: "▽", dim: true },
     ],
   },
-  2: {
-    name: "L2: Mac Mouse / Shortcuts (Hold 英数)",
-    shortName: "L2 Mac Mouse",
+  4: {
+    name: "L4: Mac Mouse / Shortcuts (Hold 英数)",
+    shortName: "L4 Mac Mouse",
     keys: [
       { top: "▽", dim: true }, { top: "▽", dim: true }, { top: "F7" }, { top: "F8" }, { top: "F9" }, { top: "F10" },
       { top: "Redo", sub: "⌘⇧Z" }, { top: "Copy", sub: "⌘C" }, { top: "Paste", sub: "⌘V" }, { top: "Cut", sub: "⌘X" }, { top: "Close", sub: "⌘W" }, { top: "NewTab", sub: "⌘T" },
@@ -124,7 +124,7 @@ const LAYERS = {
       { top: "All", sub: "⌘A" }, { top: "←" }, { top: "↓" }, { top: "→" }, { top: "Back", sub: "⌘[" }, { top: "Fwd", sub: "⌘]" },
 
       { top: "▽", dim: true }, { top: "▽", dim: true }, { top: "▽", dim: true },
-      { top: "L2", sub: "HOLD", isLayer: true }, { top: "▽", dim: true }, { top: "▽", dim: true },
+      { top: "L4", sub: "HOLD", isLayer: true }, { top: "▽", dim: true }, { top: "▽", dim: true },
       { top: "Enter" }, { top: "BS" }, { top: "Home", sub: "⌘←" }, { top: "End", sub: "⌘→" },
     ],
   },
@@ -284,18 +284,18 @@ function buildCharMap() {
     ["$", 34, "L3"],
     ["%", 35, "RShift"],
 
-    ["0", 37, "Cmd"],
+    ["0", 37, "Opt"],
   ];
 
   for (const [ch, id, posHint, note] of l1Map) {
     map.set(ch, {
       char: ch,
-      layer: 1,
+      layer: 2,
       keyId: id,
       modifiers: [KEY_IDS.LT1_SPACE],
       baseLabel: posHint,
       recipe: `Hold [Space] + [${posHint}]`,
-      note: note || `L1 (${posHint}の位置)`,
+      note: note || `L2 (${posHint}の位置)`,
     });
   }
 
