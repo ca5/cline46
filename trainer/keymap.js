@@ -121,11 +121,11 @@ const LAYERS = {
       { top: "Undo", sub: "⌘Z" }, { top: "MB1" }, { top: "↑" }, { top: "MB2" }, { top: "Find", sub: "⌘F" }, { top: "Reload", sub: "⌘R" },
 
       { top: "▽", dim: true }, { top: "▽", dim: true }, { top: "F1" }, { top: "F2" }, { top: "F3" }, { top: "F12" },
-      { top: "All", sub: "⌘A" }, { top: "←" }, { top: "↓" }, { top: "→" }, { top: "Back", sub: "⌘[" }, { top: "Fwd", sub: "⌘]" },
+      { top: "All", sub: "⌘A" }, { top: "←" }, { top: "↓" }, { top: "→" }, { top: "×", dim: true }, { top: "▽", dim: true },
 
       { top: "▽", dim: true }, { top: "▽", dim: true }, { top: "▽", dim: true },
       { top: "L4", sub: "HOLD", isLayer: true }, { top: "▽", dim: true }, { top: "▽", dim: true },
-      { top: "Enter" }, { top: "BS" }, { top: "Home", sub: "⌘←" }, { top: "End", sub: "⌘→" },
+      { top: "Enter" }, { top: "BS" }, { top: "Home", sub: "⌃A" }, { top: "End", sub: "⌃E" },
     ],
   },
   6: {
